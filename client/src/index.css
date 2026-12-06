@@ -5,63 +5,59 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Outfit', sans-serif;
-
-  /* Modern Palette: Dark Navy & Violet Accents */
-  --background: 220 15% 96%; /* Very light grey-blue */
-  --foreground: 222 47% 11%; /* Dark Navy */
-  
-  --primary: 262 83% 58%; /* Violet (Matches logo) */
-  --primary-foreground: 210 40% 98%;
-
-  --secondary: 215 25% 27%; /* Slate */
-  --secondary-foreground: 210 40% 98%;
-
-  --muted: 210 40% 96%;
-  --muted-foreground: 215 16% 47%;
-
-  --accent: 250 83% 65%; /* Lighter violet for gradients */
-  --accent-foreground: 210 40% 98%;
-
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 262 83% 58%;
-
+  /* Jet Black + Deep Navy + Neon Lime */
+  --background: 225 22% 6%;
+  --foreground: 0 0% 98%;
+  --card: 222 24% 10%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 220 15% 19%;
+  --popover: 222 24% 10%;
+  --popover-foreground: 0 0% 98%;
+  --popover-border: 220 15% 19%;
+  --primary: 78 78% 57%;
+  --primary-foreground: 225 22% 6%;
+  --primary-border: 78 78% 48%;
+  --secondary: 216 32% 18%;
+  --secondary-foreground: 0 0% 98%;
+  --secondary-border: 216 25% 27%;
+  --muted: 218 24% 14%;
+  --muted-foreground: 220 10% 67%;
+  --muted-border: 220 15% 22%;
+  --accent: 204 54% 35%;
+  --accent-foreground: 0 0% 98%;
+  --accent-border: 204 54% 42%;
+  --destructive: 0 72% 52%;
+  --destructive-foreground: 0 0% 98%;
+  --destructive-border: 0 72% 45%;
+  --border: 220 15% 19%;
+  --input: 220 15% 19%;
+  --ring: 78 78% 57%;
   --radius: 0.75rem;
+  --chart-1: 78 78% 57%;
+  --chart-2: 204 54% 45%;
+  --chart-3: 0 0% 78%;
+  --chart-4: 35 85% 60%;
+  --chart-5: 260 35% 65%;
+  --sidebar: 225 22% 6%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-border: 220 15% 19%;
+  --sidebar-ring: 78 78% 57%;
+  --sidebar-primary: 78 78% 57%;
+  --sidebar-primary-foreground: 225 22% 6%;
+  --sidebar-primary-border: 78 78% 48%;
+  --sidebar-accent: 218 24% 14%;
+  --sidebar-accent-foreground: 0 0% 98%;
+  --sidebar-accent-border: 220 15% 22%;
 }
 
-.dark {
-  --background: 222 47% 11%; /* Dark Navy Background */
-  --foreground: 210 40% 98%;
-
-  --primary: 262 83% 65%; /* Lighter violet for dark mode */
-  --primary-foreground: 222 47% 11%;
-
-  --secondary: 217 19% 27%;
-  --secondary-foreground: 210 40% 98%;
-
-  --muted: 217 19% 27%;
-  --muted-foreground: 215 20% 65%;
-
-  --accent: 250 83% 65%;
-  --accent-foreground: 210 40% 98%;
-
-  --destructive: 0 62% 30%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 217 19% 27%;
-  --input: 217 19% 27%;
-  --ring: 262 83% 65%;
-}
+.dark { color-scheme: dark; }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
+  html { color-scheme: dark; background: hsl(var(--background)); }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
@@ -70,6 +66,7 @@
     font-family: var(--font-display);
     @apply font-bold tracking-tight;
   }
+  ::selection { background: hsl(var(--primary) / 0.3); color: hsl(var(--foreground)); }
 }
 
 @layer utilities {
@@ -80,6 +77,7 @@
     @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 rounded-2xl dark:bg-slate-900/60 dark:border-slate-700/50;
   }
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+    background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary) / 0.72));
+    @apply bg-clip-text text-transparent;
   }
 }
