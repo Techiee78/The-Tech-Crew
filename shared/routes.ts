@@ -40,7 +40,7 @@ export const api = {
     },
     me: {
       method: 'GET' as const,
-      path: '/api/auth/me',
+      path: '/api/auth/user',
       responses: {
         200: z.custom<typeof users.$inferSelect>(),
         401: errorSchemas.unauthorized,
